@@ -1,0 +1,158 @@
+{
+  "name": "show-comment-vscode",
+  "displayName": "show-comment-vscode",
+  "description": "Show file and folder comments in the VS Code Explorer.",
+  "version": "1.0.0",
+  "publisher": "show-comment-vscode",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/l-spaces/show-comment-vscode.git"
+  },
+  "packageManager": "pnpm@10.33.0",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onView:showCommentView",
+    "onCommand:showComment.refresh",
+    "onCommand:showComment.openSettings"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "showComment.refresh",
+        "title": "\u5237\u65b0"
+      },
+      {
+        "command": "showComment.openSettings",
+        "title": "\u8bbe\u7f6e"
+      }
+    ],
+    "configuration": {
+      "title": "Show Comment",
+      "properties": {
+        "showComment.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable or disable the Show Comment view."
+        },
+        "showComment.maxDisplayLength": {
+          "type": "number",
+          "default": 8,
+          "minimum": 1,
+          "description": "Maximum number of visible characters shown in the tree."
+        },
+        "showComment.commentSourceOrder": {
+          "type": "array",
+          "default": [
+            "external-tsv",
+            "header-comment",
+            "readme"
+          ],
+          "items": {
+            "enum": [
+              "external-tsv",
+              "header-comment",
+              "readme"
+            ]
+          },
+          "description": "Priority order for comment sources."
+        },
+        "showComment.exclude": {
+          "type": "array",
+          "default": [
+            ".git",
+            "node_modules",
+            "dist",
+            "out",
+            "target"
+          ],
+          "items": {
+            "type": "string"
+          },
+          "description": "Path segments or glob patterns to ignore."
+        },
+        "showComment.showTooltip": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the full comment on hover."
+        },
+        "showComment.fileVisibility": {
+          "type": "object",
+          "default": {
+            "vue": true,
+            "ts": true,
+            "css": true
+          },
+          "properties": {
+            "vue": {
+              "type": "boolean",
+              "default": true,
+              "description": "Show .vue files."
+            },
+            "ts": {
+              "type": "boolean",
+              "default": true,
+              "description": "Show .ts files."
+            },
+            "css": {
+              "type": "boolean",
+              "default": true,
+              "description": "Show .css files."
+            }
+          },
+          "additionalProperties": false,
+          "description": "Choose which file extensions appear in the tree."
+        }
+      }
+    },
+    "menus": {
+      "view/title": [
+        {
+          "command": "showComment.refresh",
+          "when": "view == showCommentView",
+          "group": "navigation"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "showComment.refresh",
+          "when": "view == showCommentView",
+          "group": "navigation"
+        },
+        {
+          "command": "showComment.openSettings",
+          "when": "view == showCommentView",
+          "group": "navigation"
+        }
+      ]
+    },
+    "views": {
+      "explorer": [
+        {
+          "id": "showCommentView",
+          "name": "\u6ce8\u91ca\u6811"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p .",
+    "watch": "tsc -w -p .",
+    "test": "pnpm compile && node test/selftest.js",
+    "vscode:prepublish": "pnpm compile",
+    "package": "pnpm run package:vsix",
+    "package:vsix": "pnpm compile && vsce package"
+  },
+  "devDependencies": {
+    "@vscode/vsce": "^3.7.1",
+    "@types/node": "^22.13.10",
+    "@types/vscode": "^1.85.0",
+    "typescript": "^5.8.3"
+  }
+}

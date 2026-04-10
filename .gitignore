@@ -1,0 +1,10 @@
+node_modules/
+dist/
+*.vsix
+debug.log
+.DS_Store
+Thumbs.db
+
+# VS Code extension test or local cache artifacts
+.vscode-test/
+coverage/
