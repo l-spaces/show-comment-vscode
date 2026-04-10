@@ -4,7 +4,7 @@
 </p>
 
 <p align="center">
-  <img src="./assets/logo.svg" alt="Show Comment logo" width="180" />
+  <img src="./assets/logo.png" alt="Show Comment logo" width="180" />
 </p>
 
 <h1 align="center">Show Comment VsCode</h1>

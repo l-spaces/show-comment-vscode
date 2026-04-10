@@ -2,7 +2,7 @@
   "name": "show-comment-vscode",
   "displayName": "show-comment-vscode",
   "description": "Show file and folder comments in the VS Code Explorer.",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "publisher": "show-comment-vscode",
   "license": "MIT",
   "repository": {
