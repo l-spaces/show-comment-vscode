@@ -33,14 +33,14 @@
 ## 📦 安装
 
 ### 方法一：VS Code 扩展市场安装（✔️推荐）
-在 VS Code 扩展市场中搜索 [show-comment-vscode](https://marketplace.visualstudio.com/items?itemName=show-comment-vscode.show-comment-vscode) 助手
-点击安装
+- 在 VS Code 扩展市场中搜索 [show-comment-vscode](https://marketplace.visualstudio.com/items?itemName=show-comment-vscode.show-comment-vscode) 助手
+- 点击安装
 
 ### 方法二：离线安装
-下载 .vsix 文件 GitHub 下载
-在 VS Code 中按 Ctrl+Shift+P 打开命令面板
-输入 Extensions: Install from VSIX...
-选择下载的 .vsix 文件进行安装
+- 在[GitHub](https://github.com/l-spaces/show-comment-vscode/releases) 下载 .vsix 文件 
+- 在 VS Code 中按 Ctrl+Shift+P 打开命令面板
+- 输入 Extensions: Install from VSIX...
+- 选择下载的 .vsix 文件进行安装
 
 ## ⚙️ 配置
 
