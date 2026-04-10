@@ -1,13 +1,14 @@
-<p align="center">
-  <img src="https://img.shields.io/badge/VS%20Code-1.85%2B-007ACC" alt="VS Code" />
-  <img src="https://img.shields.io/badge/license-MIT-green" alt="License" />
-</p>
 
 <p align="center">
   <img src="./assets/logo.png" alt="Show Comment logo" width="180" />
 </p>
 
 <h1 align="center">Show Comment VsCode</h1>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/VS%20Code-1.85%2B-007ACC" alt="VS Code" />
+  <img src="https://img.shields.io/badge/license-MIT-green" alt="License" />
+</p>
 
 <p align="center">
   🚀一个在 VS Code 资源管理器中展示文件和文件夹注释的扩展。
