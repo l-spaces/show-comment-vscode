@@ -67,8 +67,8 @@ Search for `Show Comment` in VS Code settings to find these options:
   - Shows the full comment on hover
   - Default: `true`
 - `showComment.fileVisibility`
-  - Controls which file extensions appear in the tree
-  - Default: `.vue`, `.ts`, `.css`
+  - Controls which file extensions appear in the tree, with common source and config suffixes enabled by default
+  - Default: all supported extensions (`java`, `kt`, `kts`, `groovy`, `scala`, `c`, `cpp`, `py`, `go`, `rs`, `rb`, `html`, `vue`, `js`, `ts`, `php`, `sql`, `yaml`, etc.)
 
 ## 🧩 Comment Sources
 

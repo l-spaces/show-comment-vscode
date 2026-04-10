@@ -68,8 +68,8 @@
   - 是否在悬停时显示完整注释
   - 默认值：`true`
 - `showComment.fileVisibility`
-  - 控制哪些文件类型显示在树中
-  - 默认值：`.vue`、`.ts`、`.css`
+  - 控制哪些文件类型显示在树中，默认全选常见源码与配置文件后缀
+  - 默认值：全选（`java`、`kt`、`kts`、`groovy`、`scala`、`c`、`cpp`、`py`、`go`、`rs`、`rb`、`html`、`vue`、`js`、`ts`、`php`、`sql`、`yaml` 等）
 
 ## 🧩 注释来源
 

@@ -86,29 +86,221 @@
         "showComment.fileVisibility": {
           "type": "object",
           "default": {
+            "java": true,
+            "kt": true,
+            "kts": true,
+            "groovy": true,
+            "gradle": true,
+            "scala": true,
+            "c": true,
+            "h": true,
+            "cc": true,
+            "cpp": true,
+            "cxx": true,
+            "hpp": true,
+            "hh": true,
+            "m": true,
+            "mm": true,
+            "py": true,
+            "go": true,
+            "rs": true,
+            "rb": true,
+            "html": true,
+            "htm": true,
+            "css": true,
             "vue": true,
+            "js": true,
+            "jsx": true,
+            "mjs": true,
+            "cjs": true,
             "ts": true,
-            "css": true
+            "tsx": true,
+            "mts": true,
+            "cts": true,
+            "php": true,
+            "sql": true,
+            "yaml": true,
+            "yml": true
           },
           "properties": {
+            "java": {
+              "type": "boolean",
+              "default": true,
+              "description": "Show .java files."
+            },
+            "kt": {
+              "type": "boolean",
+              "default": true,
+              "description": "Show .kt files."
+            },
+            "kts": {
+              "type": "boolean",
+              "default": true,
+              "description": "Show .kts files."
+            },
+            "groovy": {
+              "type": "boolean",
+              "default": true,
+              "description": "Show .groovy files."
+            },
+            "gradle": {
+              "type": "boolean",
+              "default": true,
+              "description": "Show .gradle files."
+            },
+            "scala": {
+              "type": "boolean",
+              "default": true,
+              "description": "Show .scala files."
+            },
+            "c": {
+              "type": "boolean",
+              "default": true,
+              "description": "Show .c files."
+            },
+            "h": {
+              "type": "boolean",
+              "default": true,
+              "description": "Show .h files."
+            },
+            "cc": {
+              "type": "boolean",
+              "default": true,
+              "description": "Show .cc files."
+            },
+            "cpp": {
+              "type": "boolean",
+              "default": true,
+              "description": "Show .cpp files."
+            },
+            "cxx": {
+              "type": "boolean",
+              "default": true,
+              "description": "Show .cxx files."
+            },
+            "hpp": {
+              "type": "boolean",
+              "default": true,
+              "description": "Show .hpp files."
+            },
+            "hh": {
+              "type": "boolean",
+              "default": true,
+              "description": "Show .hh files."
+            },
+            "m": {
+              "type": "boolean",
+              "default": true,
+              "description": "Show .m files (Objective-C)."
+            },
+            "mm": {
+              "type": "boolean",
+              "default": true,
+              "description": "Show .mm files (Objective-C++)."
+            },
+            "py": {
+              "type": "boolean",
+              "default": true,
+              "description": "Show .py files."
+            },
+            "go": {
+              "type": "boolean",
+              "default": true,
+              "description": "Show .go files."
+            },
+            "rs": {
+              "type": "boolean",
+              "default": true,
+              "description": "Show .rs files."
+            },
+            "rb": {
+              "type": "boolean",
+              "default": true,
+              "description": "Show .rb files."
+            },
+            "html": {
+              "type": "boolean",
+              "default": true,
+              "description": "Show .html files."
+            },
+            "htm": {
+              "type": "boolean",
+              "default": true,
+              "description": "Show .htm files."
+            },
+            "css": {
+              "type": "boolean",
+              "default": true,
+              "description": "Show .css files."
+            },
             "vue": {
               "type": "boolean",
               "default": true,
               "description": "Show .vue files."
+            },
+            "js": {
+              "type": "boolean",
+              "default": true,
+              "description": "Show .js files."
+            },
+            "jsx": {
+              "type": "boolean",
+              "default": true,
+              "description": "Show .jsx files."
+            },
+            "mjs": {
+              "type": "boolean",
+              "default": true,
+              "description": "Show .mjs files."
+            },
+            "cjs": {
+              "type": "boolean",
+              "default": true,
+              "description": "Show .cjs files."
             },
             "ts": {
               "type": "boolean",
               "default": true,
               "description": "Show .ts files."
             },
-            "css": {
+            "tsx": {
               "type": "boolean",
               "default": true,
-              "description": "Show .css files."
+              "description": "Show .tsx files."
+            },
+            "mts": {
+              "type": "boolean",
+              "default": true,
+              "description": "Show .mts files."
+            },
+            "cts": {
+              "type": "boolean",
+              "default": true,
+              "description": "Show .cts files."
+            },
+            "php": {
+              "type": "boolean",
+              "default": true,
+              "description": "Show .php files."
+            },
+            "sql": {
+              "type": "boolean",
+              "default": true,
+              "description": "Show .sql files."
+            },
+            "yaml": {
+              "type": "boolean",
+              "default": true,
+              "description": "Show .yaml files."
+            },
+            "yml": {
+              "type": "boolean",
+              "default": true,
+              "description": "Show .yml files."
             }
           },
           "additionalProperties": false,
-          "description": "Choose which file extensions appear in the tree."
+          "description": "Choose which file extensions appear in the tree. All supported extensions are enabled by default."
         }
       }
     },

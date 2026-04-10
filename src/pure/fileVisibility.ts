@@ -1,16 +1,50 @@
 import * as path from 'path';
 
-export interface RawFileVisibilityConfig {
-  vue?: boolean;
-  ts?: boolean;
-  css?: boolean;
-}
+export const defaultVisibleExtensions = [
+  'java',
+  'kt',
+  'kts',
+  'groovy',
+  'gradle',
+  'scala',
+  'c',
+  'h',
+  'cc',
+  'cpp',
+  'cxx',
+  'hpp',
+  'hh',
+  'm',
+  'mm',
+  'py',
+  'go',
+  'rs',
+  'rb',
+  'html',
+  'htm',
+  'css',
+  'vue',
+  'js',
+  'jsx',
+  'mjs',
+  'cjs',
+  'ts',
+  'tsx',
+  'mts',
+  'cts',
+  'php',
+  'sql',
+  'yaml',
+  'yml'
+] as const;
+
+export type FileVisibilityExtension = (typeof defaultVisibleExtensions)[number];
+
+export type RawFileVisibilityConfig = Partial<Record<FileVisibilityExtension, boolean>>;
 
 export interface FileVisibilityConfig {
   visibleExtensions: string[];
 }
-
-export const defaultVisibleExtensions = ['vue', 'ts', 'css'] as const;
 
 export function normalizeFileVisibilityConfig(value: unknown): FileVisibilityConfig {
   if (!value || typeof value !== 'object') {
@@ -38,10 +72,5 @@ export function shouldShowWorkspaceFile(fsPath: string, visibility: FileVisibili
 }
 
 function normalizeSelectedExtensions(raw: RawFileVisibilityConfig): string[] {
-  const values: string[] = [];
-  if (raw.vue) values.push('vue');
-  if (raw.ts) values.push('ts');
-  if (raw.css) values.push('css');
-
-  return values;
+  return defaultVisibleExtensions.filter((extension) => raw[extension]);
 }

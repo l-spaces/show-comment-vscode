@@ -11,7 +11,8 @@ const {
 } = require('../dist/pure/commentText');
 const {
   normalizeFileVisibilityConfig,
-  shouldShowWorkspaceFile
+  shouldShowWorkspaceFile,
+  defaultVisibleExtensions
 } = require('../dist/pure/fileVisibility');
 const { hasVisibleTreeContent } = require('../dist/pure/treeVisibility');
 const { buildExtensionSettingsQuery } = require('../dist/pure/settings');
@@ -87,51 +88,85 @@ test('normalizeCommentText and cleanMarkdownText collapse spacing and markdown m
   assert.equal(cleanMarkdownText('[Show](https://example.com) `Comment`'), 'Show Comment');
 });
 
-test('normalizeFileVisibilityConfig defaults to vue ts and css', () => {
+test('normalizeFileVisibilityConfig defaults to the expanded extension set', () => {
   assert.deepEqual(normalizeFileVisibilityConfig(undefined), {
-    visibleExtensions: ['vue', 'ts', 'css']
+    visibleExtensions: [...defaultVisibleExtensions]
   });
 });
 
 test('normalizeFileVisibilityConfig keeps selected file types from checkboxes', () => {
   assert.deepEqual(normalizeFileVisibilityConfig({
-    vue: true,
-    ts: true,
-    css: false
+    java: true,
+    cpp: true,
+    ts: false,
+    yml: true
   }), {
-    visibleExtensions: ['vue', 'ts']
+    visibleExtensions: ['java', 'cpp', 'yml']
   });
 });
 
 test('normalizeFileVisibilityConfig allows hiding all file types', () => {
   assert.deepEqual(normalizeFileVisibilityConfig({
-    vue: false,
+    java: false,
     ts: false,
-    css: false
+    yml: false
   }), {
     visibleExtensions: []
   });
 });
 
-test('shouldShowWorkspaceFile respects checked file extensions', () => {
-  assert.equal(
-    shouldShowWorkspaceFile('D:/work/src/notes.md', {
-      visibleExtensions: ['vue', 'ts', 'css']
-    }),
-    false
-  );
+test('shouldShowWorkspaceFile respects expanded file families', () => {
+  const visibility = {
+    visibleExtensions: [...defaultVisibleExtensions]
+  };
 
   assert.equal(
-    shouldShowWorkspaceFile('D:/work/src/App.vue', {
-      visibleExtensions: ['vue', 'ts']
-    }),
+    shouldShowWorkspaceFile('D:/work/src/Main.java', visibility),
     true
   );
 
   assert.equal(
-    shouldShowWorkspaceFile('D:/work/src/notes.md', {
-      visibleExtensions: ['vue', 'ts']
-    }),
+    shouldShowWorkspaceFile('D:/work/src/build.gradle.kts', visibility),
+    true
+  );
+
+  assert.equal(
+    shouldShowWorkspaceFile('D:/work/src/main.cpp', visibility),
+    true
+  );
+
+  assert.equal(
+    shouldShowWorkspaceFile('D:/work/src/main.mm', visibility),
+    true
+  );
+
+  assert.equal(
+    shouldShowWorkspaceFile('D:/work/src/app.py', visibility),
+    true
+  );
+
+  assert.equal(
+    shouldShowWorkspaceFile('D:/work/src/index.vue', visibility),
+    true
+  );
+
+  assert.equal(
+    shouldShowWorkspaceFile('D:/work/src/App.tsx', visibility),
+    true
+  );
+
+  assert.equal(
+    shouldShowWorkspaceFile('D:/work/src/query.sql', visibility),
+    true
+  );
+
+  assert.equal(
+    shouldShowWorkspaceFile('D:/work/src/config.yml', visibility),
+    true
+  );
+
+  assert.equal(
+    shouldShowWorkspaceFile('D:/work/src/notes.md', visibility),
     false
   );
 });
