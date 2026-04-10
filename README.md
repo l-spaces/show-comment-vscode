@@ -3,58 +3,44 @@
   <img src="https://img.shields.io/badge/license-MIT-green" alt="License" />
 </p>
 
+<p align="center">
+  <img src="./assets/logo.svg" alt="Show Comment logo" width="180" />
+</p>
+
 <h1 align="center">Show Comment VsCode</h1>
 
 <p align="center">
-  一个在 VS Code 资源管理器中展示文件和文件夹注释的扩展。
+  🚀一个在 VS Code 资源管理器中展示文件和文件夹注释的扩展。
 </p>
 
 ## 项目概述
 
-`Show Comment VsCode` 会在资源管理器中提供一个“注释树”视图，自动收集工作区里的文件说明、目录说明和外部注释配置，并以树状结构展示出来。
+📢 `Show Comment VsCode` 会在资源管理器中提供一个“注释树”视图，自动收集工作区里的文件说明、目录说明和外部注释配置，并以树状结构展示出来。
 
 它适合用于维护文档驱动的代码仓库，让目录结构、文件说明和注释信息在编辑器里更直观地同步呈现。
 
 ## ✨ 特性
 
-- 支持三种注释来源，并按配置顺序依次解析
-- 支持工作区根目录下的 `.show-comment.tree.tsv`
-- 支持读取文件头部注释
-- 支持读取目录下的 `README.md` 作为目录说明
-- 支持按文件类型控制树中显示哪些文件
-- 自动隐藏没有可见内容的目录
-- 树节点标题会截断显示，悬停可查看完整注释
-- 提供刷新命令和打开设置入口
+- 🧭 支持三种注释来源，并按配置顺序依次解析
+- 🗂️ 支持工作区根目录下的 `.show-comment.tree.tsv`
+- 📝 支持读取文件头部注释
+- 📘 支持读取目录下的 `README.md` 作为目录说明
+- 🔎 支持按文件类型控制树中显示哪些文件
+- 🙈 自动隐藏没有可见内容的目录
+- ✂️ 树节点标题会截断显示，悬停可查看完整注释
+- 🔄 提供刷新命令和打开设置入口
 
 ## 📦 安装
 
-### 方法一：本地调试
+### 方法一：VS Code 扩展市场安装（✔️推荐）
+在 VS Code 扩展市场中搜索 [show-comment-vscode](https://marketplace.visualstudio.com/items?itemName=show-comment-vscode.show-comment-vscode) 助手
+点击安装
 
-1. 克隆当前仓库。
-2. 执行依赖安装。
-
-```bash
-pnpm install
-```
-
-3. 编译项目。
-
-```bash
-pnpm compile
-```
-
-4. 在 VS Code 中按 `F5`，启动 Extension Development Host。
-
-### 方法二：安装 VSIX
-
-1. 打包扩展。
-
-```bash
-pnpm run package:vsix
-```
-
-2. 在 VS Code 中执行 `Extensions: Install from VSIX...`。
-3. 选择生成的 `.vsix` 文件完成安装。
+### 方法二：离线安装
+下载 .vsix 文件 GitHub 下载
+在 VS Code 中按 Ctrl+Shift+P 打开命令面板
+输入 Extensions: Install from VSIX...
+选择下载的 .vsix 文件进行安装
 
 ## ⚙️ 配置
 
