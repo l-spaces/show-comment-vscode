@@ -1,8 +1,143 @@
-# Show Comment
+<p align="center">
+  <img src="https://img.shields.io/badge/VS%20Code-1.85%2B-007ACC" alt="VS Code" />
+  <img src="https://img.shields.io/badge/license-MIT-green" alt="License" />
+</p>
 
-Show Comment is a VS Code extension that adds a custom Explorer tree view for file and folder comments.
+<h1 align="center">Show Comment VsCode</h1>
 
-## Development
+<p align="center">
+  一个在 VS Code 资源管理器中展示文件和文件夹注释的扩展。
+</p>
+
+## 项目概述
+
+`Show Comment VsCode` 会在资源管理器中提供一个“注释树”视图，自动收集工作区里的文件说明、目录说明和外部注释配置，并以树状结构展示出来。
+
+它适合用于维护文档驱动的代码仓库，让目录结构、文件说明和注释信息在编辑器里更直观地同步呈现。
+
+## ✨ 特性
+
+- 支持三种注释来源，并按配置顺序依次解析
+- 支持工作区根目录下的 `.show-comment.tree.tsv`
+- 支持读取文件头部注释
+- 支持读取目录下的 `README.md` 作为目录说明
+- 支持按文件类型控制树中显示哪些文件
+- 自动隐藏没有可见内容的目录
+- 树节点标题会截断显示，悬停可查看完整注释
+- 提供刷新命令和打开设置入口
+
+## 📦 安装
+
+### 方法一：本地调试
+
+1. 克隆当前仓库。
+2. 执行依赖安装。
+
+```bash
+pnpm install
+```
+
+3. 编译项目。
+
+```bash
+pnpm compile
+```
+
+4. 在 VS Code 中按 `F5`，启动 Extension Development Host。
+
+### 方法二：安装 VSIX
+
+1. 打包扩展。
+
+```bash
+pnpm run package:vsix
+```
+
+2. 在 VS Code 中执行 `Extensions: Install from VSIX...`。
+3. 选择生成的 `.vsix` 文件完成安装。
+
+## ⚙️ 配置
+
+在 VS Code 设置中搜索 `Show Comment`，可以找到以下配置项：
+
+- `showComment.enabled`
+  - 是否启用注释树视图
+  - 默认值：`true`
+- `showComment.maxDisplayLength`
+  - 树节点最多显示多少个可见字符
+  - 默认值：`8`
+- `showComment.commentSourceOrder`
+  - 注释来源优先级
+  - 默认值：`["external-tsv", "header-comment", "readme"]`
+- `showComment.exclude`
+  - 需要忽略的路径段或 glob 模式
+  - 默认值：`[".git", "node_modules", "dist", "out", "target"]`
+- `showComment.showTooltip`
+  - 是否在悬停时显示完整注释
+  - 默认值：`true`
+- `showComment.fileVisibility`
+  - 控制哪些文件类型显示在树中
+  - 默认值：`.vue`、`.ts`、`.css`
+
+## 🧩 注释来源
+
+扩展默认按以下顺序解析注释：
+
+1. 工作区根目录下的 `.show-comment.tree.tsv`
+2. 文件头部注释
+3. 目录下的 `README.md`
+
+### `.show-comment.tree.tsv`
+
+每行使用下面的格式：
+
+```text
+相对路径<TAB>说明文字
+```
+
+示例：
+
+```text
+src	源码目录
+src/components	组件目录
+src/components/Button.vue	按钮组件
+```
+
+规则如下：
+
+- 使用相对工作区根目录的路径
+- 支持 `.` 或 `./` 表示根目录
+- 空行会被忽略
+- 以 `#` 开头的行会被忽略
+- 同一路径重复定义时，后面的内容会覆盖前面的内容
+
+### 文件头部注释
+
+扩展会读取文件前 50 行，并识别以下注释形式：
+
+- `/* ... */`
+- `<!-- ... -->`
+- `// ...`
+- `# ...`
+- `-- ...`
+
+规则如下：
+
+- 只读取第一段连续注释块
+- 会跳过 shebang 行，例如 `#!/usr/bin/env node`
+- 如果文件头部没有可识别的注释块，则不会显示注释
+
+### 目录 `README.md`
+
+如果目录下存在 `README.md`，扩展会尝试提取目录说明：
+
+- 优先使用第一个标题
+- 如果没有标题，则使用第一段正文作为摘要
+- Markdown 标记会被清理后再显示
+
+## 🔧 开发
+
+### 常用命令
 
 ```bash
 pnpm install
@@ -11,19 +146,31 @@ pnpm test
 pnpm run package:vsix
 ```
 
-## Behavior
+### 目录结构
 
-- External TSV comments come from `.show-comment.tree.tsv`
-- Header comments are read from the first 50 lines of a file
-- Folder comments come from the folder `README.md`
-- File visibility is controlled by `showComment.fileVisibility`
-- Tree labels show at most 8 visible characters
-- Hover tooltips show the full comment text
+- `src/`：扩展源码
+- `dist/`：编译输出
+- `test/`：测试脚本
+- `.vscode/`：本地调试配置
 
-## Packaging
+### 运行测试
 
-- Run `pnpm run package:vsix` to produce a `.vsix` package in the project root
+```bash
+pnpm test
+```
 
-## Settings
+### 打包发布
 
-- `showComment.fileVisibility`: choose which file extensions are shown in the tree
+```bash
+pnpm run package:vsix
+```
+
+打包产物会生成在项目根目录。
+
+## 🙌 支持
+
+如果你在使用过程中发现问题，或者有更适合的注释展示方式，欢迎提交 Issue 或 PR。
+
+## 🛠️ 许可证
+
+MIT
