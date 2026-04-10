@@ -2,7 +2,7 @@
   "name": "show-comment-vscode",
   "displayName": "show-comment-vscode",
   "description": "🚀一个在 VS Code 资源管理器中展示文件和文件夹注释的扩展。",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "publisher": "show-comment-vscode",
   "icon": "/assets/logo.png",
   "license": "MIT",
